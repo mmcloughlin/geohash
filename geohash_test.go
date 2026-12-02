@@ -123,6 +123,10 @@ func TestValidateErrors(t *testing.T) {
 		ExpectError string
 	}{
 		{
+			Hash:        "",
+			ExpectError: "empty geohash",
+		},
+		{
 			Hash:        "0123456789bcdefghjkmnpqrstuvwxyz",
 			ExpectError: "too long",
 		},

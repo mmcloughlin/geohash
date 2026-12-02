@@ -141,6 +141,9 @@ func BoundingBoxInt(hash uint64) Box {
 // Validate the string geohash.
 func Validate(hash string) error {
 	// Check length.
+	if len(hash) == 0 {
+		return errors.New("empty geohash")
+	}
 	if 5*len(hash) > 64 {
 		return errors.New("too long")
 	}
